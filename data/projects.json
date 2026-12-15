@@ -35,17 +35,6 @@
       "h": 1200
     },
     {
-      "id": "p4",
-      "title": "Web banner",
-      "description": "Sample project: Web banner. Replace this with a short description of the brief, your role and the result.",
-      "images": [
-        "uploads/p4-a.svg"
-      ],
-      "files": [],
-      "w": 1600,
-      "h": 700
-    },
-    {
       "id": "p5",
       "title": "Logo suite",
       "description": "Sample project: Logo suite. Replace this with a short description of the brief, your role and the result.",
