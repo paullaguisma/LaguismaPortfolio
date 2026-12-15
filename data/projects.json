@@ -68,17 +68,6 @@
       "h": 1400
     },
     {
-      "id": "p9",
-      "title": "Illustration",
-      "description": "Sample project: Illustration. Replace this with a short description of the brief, your role and the result.",
-      "images": [
-        "uploads/p9-a.svg"
-      ],
-      "files": [],
-      "w": 1000,
-      "h": 1000
-    },
-    {
       "id": "p10",
       "title": "Book cover",
       "description": "Sample project: Book cover. Replace this with a short description of the brief, your role and the result.",
