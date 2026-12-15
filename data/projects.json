@@ -35,17 +35,6 @@
       "h": 1200
     },
     {
-      "id": "p3",
-      "title": "Packaging",
-      "description": "Sample project: Packaging. Replace this with a short description of the brief, your role and the result.",
-      "images": [
-        "uploads/p3-a.svg"
-      ],
-      "files": [],
-      "w": 1000,
-      "h": 1000
-    },
-    {
       "id": "p4",
       "title": "Web banner",
       "description": "Sample project: Web banner. Replace this with a short description of the brief, your role and the result.",
