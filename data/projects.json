@@ -1,6 +1,22 @@
 {
   "projects": [
     {
+      "id": "p1797356553786",
+      "title": "Dyincredible FIghting and Fitness Graphic design",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+      "images": [
+        "uploads/1797356553786-1.webp",
+        "uploads/1797356553786-2.webp",
+        "uploads/1797356553786-3.webp",
+        "uploads/1797356553786-4.webp",
+        "uploads/1797356553786-5.webp",
+        "uploads/1797356553786-6.webp"
+      ],
+      "files": [],
+      "w": 1080,
+      "h": 1080
+    },
+    {
       "id": "p1797354203315",
       "title": "Overated Thrift Logo Design",
       "description": "Creating this logo for a local thrift business helped me sharpen my understanding of brand storytelling and visual identity. By combining the client's ideas and brand story with my own creative direction, I was able to create a design that reflects the brand's personality and captures its overall energy.",
