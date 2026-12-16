@@ -1,23 +1,15 @@
 {
   "projects": [
     {
-      "id": "p1",
-      "title": "Brand identity",
-      "description": "Sample project: Brand identity. Replace this with a short description of the brief, your role and the result.",
-      "images": [
-        "uploads/p1-a.svg",
-        "uploads/p1-b.svg"
-      ],
-      "files": []
-    },
-    {
       "id": "p2",
       "title": "Poster series",
       "description": "Sample project: Poster series. Replace this with a short description of the brief, your role and the result.",
       "images": [
         "uploads/p2-a.svg"
       ],
-      "files": []
+      "files": [],
+      "w": 800,
+      "h": 1200
     },
     {
       "id": "p3",
@@ -26,7 +18,9 @@
       "images": [
         "uploads/p3-a.svg"
       ],
-      "files": []
+      "files": [],
+      "w": 1000,
+      "h": 1000
     },
     {
       "id": "p4",
@@ -35,7 +29,9 @@
       "images": [
         "uploads/p4-a.svg"
       ],
-      "files": []
+      "files": [],
+      "w": 1600,
+      "h": 700
     },
     {
       "id": "p5",
@@ -44,7 +40,9 @@
       "images": [
         "uploads/p5-a.svg"
       ],
-      "files": []
+      "files": [],
+      "w": 1200,
+      "h": 1200
     },
     {
       "id": "p6",
@@ -53,7 +51,9 @@
       "images": [
         "uploads/p6-a.svg"
       ],
-      "files": []
+      "files": [],
+      "w": 900,
+      "h": 1200
     },
     {
       "id": "p7",
@@ -62,7 +62,9 @@
       "images": [
         "uploads/p7-a.svg"
       ],
-      "files": []
+      "files": [],
+      "w": 1400,
+      "h": 900
     },
     {
       "id": "p8",
@@ -71,7 +73,9 @@
       "images": [
         "uploads/p8-a.svg"
       ],
-      "files": []
+      "files": [],
+      "w": 800,
+      "h": 1400
     },
     {
       "id": "p9",
@@ -80,7 +84,9 @@
       "images": [
         "uploads/p9-a.svg"
       ],
-      "files": []
+      "files": [],
+      "w": 1000,
+      "h": 1000
     },
     {
       "id": "p10",
@@ -89,7 +95,9 @@
       "images": [
         "uploads/p10-a.svg"
       ],
-      "files": []
+      "files": [],
+      "w": 800,
+      "h": 1200
     },
     {
       "id": "p11",
@@ -98,7 +106,9 @@
       "images": [
         "uploads/p11-a.svg"
       ],
-      "files": []
+      "files": [],
+      "w": 1200,
+      "h": 800
     },
     {
       "id": "p12",
@@ -107,7 +117,9 @@
       "images": [
         "uploads/p12-a.svg"
       ],
-      "files": []
+      "files": [],
+      "w": 900,
+      "h": 1200
     }
   ]
 }
