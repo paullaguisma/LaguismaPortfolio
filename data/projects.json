@@ -1,17 +1,6 @@
 {
   "projects": [
     {
-      "id": "p5",
-      "title": "Logo suite",
-      "description": "Sample project: Logo suite. Replace this with a short description of the brief, your role and the result.",
-      "images": [
-        "uploads/p5-a.svg"
-      ],
-      "files": [],
-      "w": 1200,
-      "h": 1200
-    },
-    {
       "id": "p6",
       "title": "Editorial layout",
       "description": "Sample project: Editorial layout. Replace this with a short description of the brief, your role and the result.",
