@@ -16,20 +16,6 @@
       "row": 0
     },
     {
-      "id": "p2",
-      "title": "Poster series",
-      "description": "Sample project: Poster series. Replace this with a short description of the brief, your role and the result.",
-      "images": [
-        "uploads/p2-a.svg"
-      ],
-      "files": [],
-      "w": 800,
-      "h": 1200,
-      "page": 0,
-      "col": 2,
-      "row": 2
-    },
-    {
       "id": "p3",
       "title": "Packaging",
       "description": "Sample project: Packaging. Replace this with a short description of the brief, your role and the result.",
