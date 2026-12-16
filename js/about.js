@@ -25,7 +25,7 @@ function editAbout(k) {
 document.addEventListener('click', e => { const b = e.target.closest('.pen'); if (b && adm) editAbout(b.dataset.about); });
 $('#cue').onclick = () => $('main').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 
-// Hover effect: a soft glow trails the cursor and the faint grid is pulled toward it like gravity
+// Hover effect: the faint white grid is pulled toward the cursor like gravity and becomes more visible near it
 (() => {
   const hero = $('#hero'), cv = $('#fx'), ctx = cv.getContext('2d');
   const S = 48, R = 220, PULL = 40, STEP = 12;
@@ -40,16 +40,17 @@ $('#cue').onclick = () => $('main').scrollIntoView({ behavior: reduce ? 'auto' :
   };
   function draw() {
     ctx.clearRect(0, 0, W, H);
-    if (m.a > .01) {
+    const ox = (W / 2) % S, oy = (H / 2) % S; // grid is anchored to the center, where the text sits
+    ctx.lineWidth = 1; ctx.beginPath();
+    for (let x = ox; x <= W + S; x += S) for (let y = 0; y <= H; y += STEP) { const [px, py] = warp(x, y); y ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+    for (let y = oy; y <= H + S; y += S) for (let x = 0; x <= W; x += STEP) { const [px, py] = warp(x, y); x ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+    ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.stroke(); // faint white grid
+    if (m.a > .01) { // lines become more visible around the cursor
       const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, R * 1.5);
-      g.addColorStop(0, `rgba(170,245,198,${.6 * m.a})`);
-      g.addColorStop(1, 'rgba(170,245,198,0)');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      g.addColorStop(0, `rgba(255,255,255,${.75 * m.a})`);
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.strokeStyle = g; ctx.stroke();
     }
-    ctx.strokeStyle = 'rgba(36,40,39,.14)'; ctx.lineWidth = 1; ctx.beginPath();
-    for (let x = 0; x <= W + S; x += S) for (let y = 0; y <= H; y += STEP) { const [px, py] = warp(x, y); y ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
-    for (let y = 0; y <= H + S; y += S) for (let x = 0; x <= W; x += STEP) { const [px, py] = warp(x, y); x ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
-    ctx.stroke();
   }
   function tick() {
     m.x += (t.x - m.x) * .14; m.y += (t.y - m.y) * .14; m.a += (t.a - m.a) * .08;

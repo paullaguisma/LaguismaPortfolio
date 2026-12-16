@@ -1,6 +1,6 @@
 // Admin mode: edits are saved to this GitHub repo through the GitHub API
 const LS = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => localStorage.setItem(k, JSON.stringify(v)) };
-let cfg = LS.get('pf_cfg'), token = LS.get('pf_token'), draft = null, fails = 0;
+let cfg = LS.get('pf_cfg'), token = LS.get('pf_token'), draft = null, fails = 0, addAt = null;
 const dlg = document.body.appendChild(document.createElement('dialog'));
 const b64 = s => btoa(unescape(encodeURIComponent(s)));
 const unb64 = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
@@ -104,8 +104,9 @@ function exit() {
 }
 
 // --- Admin UI pieces used by app.js ---
-const acts = p => `<div class="acts"><button class="mini" data-act="del" data-id="${esc(p.id)}" aria-label="Delete ${esc(p.title)}">🗑</button><button class="mini" data-act="edit" data-id="${esc(p.id)}" aria-label="Edit ${esc(p.title)}">✎</button></div>`;
-const plus = () => '<article class="tile plus" data-act="add" tabindex="0" role="button" aria-label="Add project" style="grid-column:span 1;grid-row:span 1">+</article>';
+const arrow = (p, d, ch) => `<button class="mini arr ${d}" data-act="mv" data-d="${d}" data-id="${esc(p.id)}" aria-label="Move ${d}">${ch}</button>`;
+const acts = p => `<div class="acts"><button class="mini" data-act="del" data-id="${esc(p.id)}" aria-label="Delete ${esc(p.title)}">🗑</button><button class="mini" data-act="edit" data-id="${esc(p.id)}" aria-label="Edit ${esc(p.title)}">✎</button></div>` + (flow() ? '' : arrow(p, 'up', '▲') + arrow(p, 'down', '▼') + arrow(p, 'left', '◀') + arrow(p, 'right', '▶'));
+const plusAt = (c, r) => `<article class="tile plus" data-act="add" data-c="${c}" data-r="${r}" tabindex="0" role="button" aria-label="Add project here" style="grid-column:${c + 1};grid-row:${r + 1}">+</article>`;
 function editor(p) {
   const id = p ? p.id : 'new';
   if (!draft || draft.id !== id) draft = { id, title: p ? p.title : '', desc: p ? p.description : '', images: p ? p.images.map(s => ({ path: s, url: src(s) })) : [], files: p ? (p.files || []).map(f => ({ ...f })) : [] };
@@ -144,10 +145,13 @@ async function save(btn) {
     }
     const first = draft.images[0], [w, h] = first.w ? [first.w, first.h] : await measure(first.url);
     const proj = { id: old ? old.id : 'p' + t, title: draft.title.trim(), description: draft.desc.trim(), images, files, w, h };
+    if (old) { Object.assign(proj, { page: old.page, col: old.col, row: old.row }); if (!fits(proj, old.page, old.col, old.row, [old])) autoPlace(proj, old.page, 0, 0, [old]); } // keep its spot unless the new image no longer fits
+    else if (addAt && fits(proj, page, addAt[0], addAt[1], [])) Object.assign(proj, { page, col: addAt[0], row: addAt[1] });
+    else autoPlace(proj, addAt ? page : 0, 0, 0, []);
     const next = old ? items.map(x => x === old ? proj : x) : [proj, ...items];
-    st('Saving…'); await saveList(next, 'Save project: ' + proj.title);
+    normalize(next); st('Saving…'); await saveList(next, 'Save project: ' + proj.title);
     if (old) for (const path of [...old.images, ...(old.files || []).map(f => f.path)]) if (!images.includes(path) && !files.some(f => f.path === path)) del(path).catch(() => {});
-    reindex(next); editing = null; draft = null; go(render);
+    reindex(next); page = proj.page; addAt = null; editing = null; draft = null; go(render);
   } catch (x) { alert('Save failed: ' + x.message); btn.disabled = false; st('Save project'); }
 }
 
@@ -155,6 +159,7 @@ async function remove(p) {
   if (!confirm(`Delete "${p.title}"? This removes the project and its files from the site.`)) return;
   try {
     const next = items.filter(x => x !== p);
+    normalize(next);
     await saveList(next, 'Delete project: ' + p.title);
     reindex(next); openId = null; render();
     for (const path of [...p.images, ...(p.files || []).map(f => f.path)]) del(path).catch(() => {});
@@ -165,9 +170,10 @@ grid.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!b || !adm) return;
   const a = b.dataset.act, p = items.find(x => x.id === b.dataset.id);
-  if (a === 'add') { draft = null; editing = 'new'; openId = null; go(render); }
+  if (a === 'add') { addAt = [+b.dataset.c, +b.dataset.r]; draft = null; editing = 'new'; openId = null; go(render); }
   else if (a === 'edit') { draft = null; editing = p.id; openId = null; go(render); }
   else if (a === 'del') remove(p);
+  else if (a === 'mv') move(p, b.dataset.d);
   else if (a === 'cancel') { draft = null; editing = null; go(render); }
   else if (a === 'rmimg') { stash(); draft.images.splice(+b.dataset.i, 1); render(); }
   else if (a === 'rmfile') { stash(); draft.files.splice(+b.dataset.i, 1); render(); }
@@ -177,3 +183,34 @@ grid.addEventListener('change', async e => {
   if (e.target.id === 'imgs') { stash(); for (const f of e.target.files) draft.images.push(await prep(f)); render(); }
   if (e.target.id === 'fls') { stash(); for (const f of e.target.files) draft.files.push({ name: f.name, b64: await toB64(f) }); render(); }
 });
+
+// --- Moving projects on the board ---
+const tEl = Object.assign(document.body.appendChild(document.createElement('div')), { id: 'toast', hidden: true });
+let tT, saveT = 0, dirty = false, saving = false;
+const toast = (msg, ms = 2200) => { tEl.textContent = msg; tEl.hidden = false; clearTimeout(tT); if (ms) tT = setTimeout(() => tEl.hidden = true, ms); };
+const D = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+
+async function flush() {
+  if (saving) { saveT = setTimeout(flush, 800); return; }
+  saving = true; dirty = false; toast('Saving layout…', 0);
+  try { await saveList(items, 'Rearrange projects'); toast('Layout saved'); } catch (x) { dirty = true; toast('Layout save failed: ' + x.message, 6000); }
+  saving = false;
+}
+const changed = () => { go(render); dirty = true; toast('Layout changed, saving…', 0); clearTimeout(saveT); saveT = setTimeout(flush, 1500); };
+
+function move(p, d) {
+  const c = p.col + D[d][0], r = p.row + D[d][1], [w, h] = dims(p);
+  if (c < 0 || r < 0 || c + w > COLS || r + h > ROWS) return toast('That is the edge of the board');
+  if (fits(p, p.page, c, r)) { p.col = c; p.row = r; return changed(); }
+  const area = new Set(cellsOf(p, c, r)), hit = items.filter(q => q !== p && q.page === p.page && cellsOf(q, q.col, q.row).some(k => area.has(k)));
+  if (hit.length === 1) { // swap places with the project in the way, if both fit
+    const q = hit[0], pc = p.col, pr = p.row;
+    if (fits(p, p.page, q.col, q.row, [p, q])) {
+      const qc = q.col, qr = q.row; p.col = qc; p.row = qr;
+      if (fits(q, q.page, pc, pr, [q])) { q.col = pc; q.row = pr; return changed(); }
+      p.col = pc; p.row = pr;
+    }
+  }
+  toast('Not enough room there');
+}
+addEventListener('beforeunload', e => { if (dirty || saving) e.preventDefault(); });

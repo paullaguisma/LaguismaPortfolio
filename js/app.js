@@ -1,5 +1,4 @@
-const PER = 10, G = 12;
-const SHAPES = [[1,1],[2,1],[1,2],[3,2],[2,3],[3,1]]; // [cols, rows] a tile can take
+const G = 12, COLS = 4, ROWS = 5; // each page is a 4 x 5 board
 const $ = s => document.querySelector(s), grid = $('#grid');
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let items = [], page = 0, openId = null, cols = 4, cell = 200, adm = false, editing = null, site = {}, about = {};
@@ -15,15 +14,29 @@ const measure = src => new Promise(r => {
   i.src = src;
 });
 
-// Pick the tile shape whose aspect ratio is closest to the image's
-const shape = p => {
-  const r = p.w / p.h, d = s => Math.abs(Math.log(r * s[1] / s[0]));
-  return SHAPES.filter(s => s[0] <= cols).sort((a, b) => d(a) - d(b))[0];
-};
+// Board layout: shape comes from the image's aspect ratio (square 1x1, vertical 2 wide x 3 tall, horizontal 3 wide x 2 tall)
+const dims = p => { const r = p.w / p.h; return r < .9 ? [2, 3] : r > 1.1 ? [3, 2] : [1, 1]; };
+const placed = p => p.col != null && p.row != null && p.page != null;
+const flow = () => !!(openId || editing); // while a project is open or being edited, the board reflows
+const cellsOf = (p, c, r) => { const [w, h] = dims(p), o = []; for (let y = r; y < r + h; y++) for (let x = c; x < c + w; x++) o.push(x + ',' + y); return o; };
+const taken = (pg, skip = []) => { const s = new Set(); items.forEach(q => { if (placed(q) && q.page === pg && !skip.includes(q)) cellsOf(q, q.col, q.row).forEach(k => s.add(k)); }); return s; };
+const fits = (p, pg, c, r, skip = [p], used = taken(pg, skip)) => { const [w, h] = dims(p); return c >= 0 && r >= 0 && c + w <= COLS && r + h <= ROWS && cellsOf(p, c, r).every(k => !used.has(k)); };
+function autoPlace(p, from = 0, c0 = 0, r0 = 0, skip = [p]) { // first free spot, scanning left to right, top to bottom; adds a page if needed
+  for (let pg = from; ; pg++) {
+    const used = taken(pg, skip);
+    for (let r = pg === from ? r0 : 0; r < ROWS; r++) for (let c = pg === from && r === r0 ? c0 : 0; c < COLS; c++)
+      if (fits(p, pg, c, r, skip, used)) { Object.assign(p, { page: pg, col: c, row: r }); return; }
+  }
+}
+function normalize(list = items) { // close gaps in page numbers
+  const pgs = [...new Set(list.filter(placed).map(p => p.page))].sort((a, b) => a - b);
+  list.forEach(p => { if (placed(p)) p.page = pgs.indexOf(p.page); });
+}
+const freeCells = () => { const used = taken(page), o = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (!used.has(c + ',' + r)) o.push([c, r]); return o; };
 
 const tile = p => {
-  const [w, h] = shape(p);
-  return `<article class="tile" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="Open ${esc(p.title)}" style="grid-column:span ${w};grid-row:span ${h};view-transition-name:t${p.k}"><img src="${esc(src(p.images[0]))}" alt="${esc(p.title)}" loading="lazy"><div class="cap">${esc(p.title)}</div>${adm ? acts(p) : ''}</article>`;
+  const [w, h] = dims(p), pos = flow() ? `grid-column:span ${w};grid-row:span ${h}` : `grid-column:${p.col + 1}/span ${w};grid-row:${p.row + 1}/span ${h}`;
+  return `<article class="tile" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="Open ${esc(p.title)}" style="${pos};view-transition-name:t${p.k}"><img src="${esc(src(p.images[0]))}" alt="${esc(p.title)}" loading="lazy"><div class="cap">${esc(p.title)}</div>${adm ? acts(p) : ''}</article>`;
 };
 
 const openTile = p => {
@@ -41,17 +54,17 @@ function fit() {
 }
 
 function render() {
-  cols = innerWidth < 640 ? 2 : innerWidth < 1000 ? 3 : 4;
-  cell = (grid.clientWidth - G * (cols - 1)) / cols;
-  grid.style.setProperty('--cols', cols);
+  cell = (grid.clientWidth - G * (COLS - 1)) / COLS;
+  grid.style.setProperty('--cols', COLS);
   grid.style.setProperty('--cell', cell + 'px');
-  const pages = Math.max(1, Math.ceil(items.length / PER));
+  const pages = Math.max(1, ...items.filter(placed).map(p => p.page + 1));
   page = Math.min(page, pages - 1);
-  const list = items.slice(page * PER, page * PER + PER);
-  const head = adm && page === 0 ? (editing === 'new' ? editor() : plus()) : '';
-  grid.innerHTML = head + (list.length ? list.map(p => p.id === editing ? editor(p) : p.id === openId ? openTile(p) : tile(p)).join('') : adm ? '' : '<p class="empty">Still working on some stuff</p>');
+  const fl = flow(), list = items.filter(p => p.page === page);
+  grid.classList.toggle('flow', fl);
+  const html = (editing === 'new' ? editor() : '') + list.map(p => p.id === editing ? editor(p) : p.id === openId ? openTile(p) : tile(p)).join('') + (adm && !fl ? freeCells().map(([c, r]) => plusAt(c, r)).join('') : '');
+  grid.innerHTML = html || '<p class="empty">Still working on some stuff</p>';
   fit();
-  $('#pager').hidden = items.length <= PER;
+  $('#pager').hidden = pages <= 1;
   $('#pg').textContent = `${page + 1} / ${pages}`;
   $('#prev').disabled = page === 0;
   $('#next').disabled = page >= pages - 1;
@@ -104,6 +117,8 @@ async function prepare(list) {
     p.k = k;
     if (!p.w || !p.h) { const [w, h] = await measure(src(p.images[0])); p.w = w; p.h = h; }
   }));
+  items.filter(p => !placed(p)).forEach(p => autoPlace(p)); // projects without a saved position take the first free spot
+  normalize();
 }
 
 (async () => {
@@ -115,7 +130,7 @@ async function prepare(list) {
     drawSite();
     await prepare(data.projects || []);
     const di = items.findIndex(p => p.id === location.hash.slice(1));
-    if (di >= 0) { openId = items[di].id; page = Math.floor(di / PER); }
+    if (di >= 0) { openId = items[di].id; page = items[di].page; }
     render();
   } catch {
     grid.innerHTML = '<p class="empty">Could not load projects. Open the site from GitHub Pages or a local server, not by double-clicking index.html.</p>';

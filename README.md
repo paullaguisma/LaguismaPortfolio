@@ -48,7 +48,7 @@ uploads/            project images and files
 
 ## Using admin mode
 
-- **+ block** (first tile): add a project with a title, description, images and attached files. Images are resized to 1800px WebP before upload.
+- **+ tiles**: every empty tile on the board shows a **+**. Click one to add a project there (title, description, images, attached files). Images are resized to 1800px WebP before upload. If the project doesn't fit at that tile, it goes to the first free spot, or to a new page when the board is full.
 - **✎** (top right of each project): edit. **🗑**: delete (asks to confirm, then removes its files from the repo).
 - **Edit contacts** (footer): change your name, tagline and contact links.
 - **Exit admin** leaves admin mode and offers to forget the token on this device.
@@ -57,9 +57,21 @@ uploads/            project images and files
 - Clients can open a project directly with a link such as `https://.../#p1`. Opening a project updates the address so you can copy it.
 - Made a mistake? Open the repo's commit history on GitHub and revert the commit.
 
+## The 4 x 5 board and moving projects
+
+Each page of the projects section is a board 4 tiles wide and 5 tall. A project's shape comes from its first image: square (about 1:1) = 1 x 1, vertical (4:5, 9:16, anything taller than wide) = 2 wide x 3 tall, horizontal (16:9, 4:3, anything wider than tall) = 3 wide x 2 tall. When a page is full, a new page is created automatically.
+
+In admin mode every project has **▲ ▼ ◀ ▶** buttons on its sides. One click moves it one tile.
+- Moving into empty space just moves it.
+- Moving onto another project swaps their places, but only if both fit in each other's spots. Otherwise you see "Not enough room there". Move the neighbor out of the way first.
+- Arrows stop at the edge of the board and never cross to another page.
+- Moves show instantly and are saved to GitHub about 1.5 seconds after your last click, as one commit. Don't close the tab while it says "saving".
+- While a project is open or being edited, the board temporarily reflows so it can take the full width. Closing it restores your layout.
+- Projects added before this update are placed automatically in their old order the first time. Positions are saved after your first move or edit.
+
 ## About me section
 
-The site opens on a full-screen green About me section with grey text, centered. Move the mouse over it: a soft glow trails the cursor and the faint gridlines are pulled toward it like gravity. The ↓ button scrolls to the projects. With reduced-motion turned on in the visitor's system, the grid stays still.
+The site opens on a full-screen green About me section with grey text, centered. Move the mouse over it: the faint white gridlines are pulled toward the cursor like gravity and become brighter near it. The text is never affected by the effect. The ↓ button scrolls to the projects. With reduced-motion turned on in the visitor's system, the grid stays still.
 
 - In admin mode, the header, subheader and body each get their own **✎** icon. Each edit saves to `data/about.json` as its own commit.
 - **Empty header or subheader:** the original name and tagline from **Edit contacts** are shown instead.
@@ -71,9 +83,9 @@ The site opens on a full-screen green About me section with grey text, centered.
 Public site
 - [ ] Page loads with your name, the bento grid and the footer contacts.
 - [ ] The site opens on the green About me section. Moving the mouse over it shows the glow and warping grid. Scrolling down reaches the projects.
-- [ ] Tiles take different shapes to match wide, tall and square images.
+- [ ] Tiles take three shapes on a 4 x 5 board: square 1x1, vertical 2x3, horizontal 3x2.
 - [ ] Clicking a tile expands it in place with image(s) and description. The green × or Esc closes it.
-- [ ] More than 10 projects: Previous/Next appear under the grid. Clicking repeatedly stops at the first and last page.
+- [ ] When a page fills up, a new page is created and Previous/Next appear. Clicking repeatedly stops at the first and last page.
 - [ ] Zero projects: shows "Still working on some stuff".
 - [ ] Resize or open on a phone: the grid drops to 2 columns and stays readable.
 - [ ] A visitor sees no edit, delete or add controls.
@@ -85,6 +97,9 @@ Admin
 - [ ] Edit it: change the title, remove an image, add one.
 - [ ] Delete it: confirmation appears, the project disappears, its files leave `uploads/`.
 - [ ] Edit contacts: the footer updates.
+- [ ] Arrows move a project one tile. Moving onto a same-size neighbor swaps them. Moving onto a different-size neighbor that doesn't fit shows "Not enough room there".
+- [ ] Empty tiles show a **+**. Add a project from one: it lands there if it fits.
+- [ ] After moving, wait for "Layout saved", refresh, and confirm the layout stayed.
 - [ ] About me: each of the three ✎ icons opens its own editor, and the change shows after saving.
 - [ ] Clear the header and subheader: your original name and tagline appear. Clear the body: it disappears for visitors.
 - [ ] Open the live site in another browser: the changes show after a refresh (deleted projects are gone).
