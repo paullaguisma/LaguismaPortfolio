@@ -1,17 +1,6 @@
 {
   "projects": [
     {
-      "id": "p11",
-      "title": "Menu design",
-      "description": "Sample project: Menu design. Replace this with a short description of the brief, your role and the result.",
-      "images": [
-        "uploads/p11-a.svg"
-      ],
-      "files": [],
-      "w": 1200,
-      "h": 800
-    },
-    {
       "id": "p12",
       "title": "Event flyer",
       "description": "Sample project: Event flyer. Replace this with a short description of the brief, your role and the result.",
