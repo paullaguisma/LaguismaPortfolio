@@ -1,15 +1,3 @@
 {
-  "projects": [
-    {
-      "id": "p12",
-      "title": "Event flyer",
-      "description": "Sample project: Event flyer. Replace this with a short description of the brief, your role and the result.",
-      "images": [
-        "uploads/p12-a.svg"
-      ],
-      "files": [],
-      "w": 900,
-      "h": 1200
-    }
-  ]
+  "projects": []
 }
