@@ -89,16 +89,18 @@ async function enter() {
   try {
     const f = await gh('GET', 'data/projects.json'); if (f) await prepare(JSON.parse(unb64(f.content)).projects || []);
     const s = await gh('GET', 'data/site.json'); if (s) { site = JSON.parse(unb64(s.content)); drawSite(); }
+    const ab = await gh('GET', 'data/about.json'); if (ab) about = JSON.parse(unb64(ab.content));
   } catch {}
   adm = true; editing = null; openId = null;
   $('#edit-btn').textContent = 'Exit admin';
   const b = Object.assign(document.createElement('button'), { id: 'contacts-btn', className: 'pill', textContent: 'Edit contacts', onclick: contacts });
   $('#edit-btn').before(b);
+  drawAbout();
   render();
 }
 function exit() {
   if (confirm('Also forget the saved GitHub token on this device?\nOK = forget it, Cancel = keep it for next time.')) { localStorage.removeItem('pf_token'); token = null; }
-  adm = false; editing = null; draft = null; $('#edit-btn').textContent = 'Edit'; $('#contacts-btn')?.remove(); render();
+  adm = false; editing = null; draft = null; $('#edit-btn').textContent = 'Edit'; $('#contacts-btn')?.remove(); drawAbout(); render();
 }
 
 // --- Admin UI pieces used by app.js ---

@@ -9,8 +9,10 @@ index.html          page
 css/style.css       green and dark grey theme
 js/app.js           public site: grid, expand, paging, footer
 js/admin.js         admin mode: login, add / edit / delete, contacts
+js/about.js         About me hero: hover effect and editing
 data/projects.json  projects (written by admin mode)
 data/site.json      name, tagline, contact links (written by admin mode)
+data/about.json     About me header, subheader, body (written by admin mode)
 data/admin.json     created on first setup: password hash + repo name (never the token)
 uploads/            project images and files
 ```
@@ -55,10 +57,20 @@ uploads/            project images and files
 - Clients can open a project directly with a link such as `https://.../#p1`. Opening a project updates the address so you can copy it.
 - Made a mistake? Open the repo's commit history on GitHub and revert the commit.
 
+## About me section
+
+The site opens on a full-screen green About me section with grey text, centered. Move the mouse over it: a soft glow trails the cursor and the faint gridlines are pulled toward it like gravity. The ↓ button scrolls to the projects. With reduced-motion turned on in the visitor's system, the grid stays still.
+
+- In admin mode, the header, subheader and body each get their own **✎** icon. Each edit saves to `data/about.json` as its own commit.
+- **Empty header or subheader:** the original name and tagline from **Edit contacts** are shown instead.
+- **Empty body:** it is hidden from visitors. In admin mode you see "Add your story…" so you can still edit it.
+- Line breaks in the body are kept, so you can write paragraphs.
+
 ## Test checklist
 
 Public site
 - [ ] Page loads with your name, the bento grid and the footer contacts.
+- [ ] The site opens on the green About me section. Moving the mouse over it shows the glow and warping grid. Scrolling down reaches the projects.
 - [ ] Tiles take different shapes to match wide, tall and square images.
 - [ ] Clicking a tile expands it in place with image(s) and description. The green × or Esc closes it.
 - [ ] More than 10 projects: Previous/Next appear under the grid. Clicking repeatedly stops at the first and last page.
@@ -73,6 +85,8 @@ Admin
 - [ ] Edit it: change the title, remove an image, add one.
 - [ ] Delete it: confirmation appears, the project disappears, its files leave `uploads/`.
 - [ ] Edit contacts: the footer updates.
+- [ ] About me: each of the three ✎ icons opens its own editor, and the change shows after saving.
+- [ ] Clear the header and subheader: your original name and tagline appear. Clear the body: it disappears for visitors.
 - [ ] Open the live site in another browser: the changes show after a refresh (deleted projects are gone).
 
 ## Troubleshooting

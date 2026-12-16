@@ -15,10 +15,15 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="top">
-  <h1 id="name">Paul Laguisma</h1>
-  <p id="tagline">Graphic design and creative work</p>
-</header>
+<section class="hero" id="hero" aria-label="About me">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div class="ed"><h1 id="name">Paul Laguisma</h1><button class="mini pen" data-about="header" hidden aria-label="Edit header">✎</button></div>
+    <div class="ed" id="sub-wrap"><p id="tagline" class="sub">Graphic design and creative work</p><button class="mini pen" data-about="subheader" hidden aria-label="Edit subheader">✎</button></div>
+    <div class="ed" id="body-wrap" hidden><p id="about-body" class="body"></p><button class="mini pen" data-about="body" hidden aria-label="Edit body">✎</button></div>
+  </div>
+  <button class="cue" id="cue" aria-label="See projects">↓</button>
+</section>
 <main>
   <noscript><p style="color:#98a39b">This portfolio needs JavaScript to show projects.</p></noscript>
   <div id="grid" class="grid" aria-live="polite"><p class="empty">Loading…</p></div>
@@ -34,5 +39,6 @@
 </footer>
 <script src="js/app.js"></script>
 <script src="js/admin.js"></script>
+<script src="js/about.js"></script>
 </body>
 </html>

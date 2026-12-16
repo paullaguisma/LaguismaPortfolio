@@ -1,42 +1,113 @@
 {
   "projects": [
     {
-      "id": "p1797356642985",
-      "title": "Dyincredible FIghting and Fitness Graphic design",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+      "id": "p1",
+      "title": "Brand identity",
+      "description": "Sample project: Brand identity. Replace this with a short description of the brief, your role and the result.",
       "images": [
-        "uploads/1797356642985-1.webp"
+        "uploads/p1-a.svg",
+        "uploads/p1-b.svg"
       ],
-      "files": [],
-      "w": 1080,
-      "h": 1350
+      "files": []
     },
     {
-      "id": "p1797356553786",
-      "title": "Dyincredible FIghting and Fitness Graphic design",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+      "id": "p2",
+      "title": "Poster series",
+      "description": "Sample project: Poster series. Replace this with a short description of the brief, your role and the result.",
       "images": [
-        "uploads/1797356553786-1.webp",
-        "uploads/1797356553786-2.webp",
-        "uploads/1797356553786-3.webp",
-        "uploads/1797356553786-4.webp",
-        "uploads/1797356553786-5.webp",
-        "uploads/1797356553786-6.webp"
+        "uploads/p2-a.svg"
       ],
-      "files": [],
-      "w": 1080,
-      "h": 1080
+      "files": []
     },
     {
-      "id": "p1797354203315",
-      "title": "Overated Thrift Logo Design",
-      "description": "Creating this logo for a local thrift business helped me sharpen my understanding of brand storytelling and visual identity. By combining the client's ideas and brand story with my own creative direction, I was able to create a design that reflects the brand's personality and captures its overall energy.",
+      "id": "p3",
+      "title": "Packaging",
+      "description": "Sample project: Packaging. Replace this with a short description of the brief, your role and the result.",
       "images": [
-        "uploads/1797354203315-1.webp"
+        "uploads/p3-a.svg"
       ],
-      "files": [],
-      "w": 1800,
-      "h": 1800
+      "files": []
+    },
+    {
+      "id": "p4",
+      "title": "Web banner",
+      "description": "Sample project: Web banner. Replace this with a short description of the brief, your role and the result.",
+      "images": [
+        "uploads/p4-a.svg"
+      ],
+      "files": []
+    },
+    {
+      "id": "p5",
+      "title": "Logo suite",
+      "description": "Sample project: Logo suite. Replace this with a short description of the brief, your role and the result.",
+      "images": [
+        "uploads/p5-a.svg"
+      ],
+      "files": []
+    },
+    {
+      "id": "p6",
+      "title": "Editorial layout",
+      "description": "Sample project: Editorial layout. Replace this with a short description of the brief, your role and the result.",
+      "images": [
+        "uploads/p6-a.svg"
+      ],
+      "files": []
+    },
+    {
+      "id": "p7",
+      "title": "Social media kit",
+      "description": "Sample project: Social media kit. Replace this with a short description of the brief, your role and the result.",
+      "images": [
+        "uploads/p7-a.svg"
+      ],
+      "files": []
+    },
+    {
+      "id": "p8",
+      "title": "Mobile UI",
+      "description": "Sample project: Mobile UI. Replace this with a short description of the brief, your role and the result.",
+      "images": [
+        "uploads/p8-a.svg"
+      ],
+      "files": []
+    },
+    {
+      "id": "p9",
+      "title": "Illustration",
+      "description": "Sample project: Illustration. Replace this with a short description of the brief, your role and the result.",
+      "images": [
+        "uploads/p9-a.svg"
+      ],
+      "files": []
+    },
+    {
+      "id": "p10",
+      "title": "Book cover",
+      "description": "Sample project: Book cover. Replace this with a short description of the brief, your role and the result.",
+      "images": [
+        "uploads/p10-a.svg"
+      ],
+      "files": []
+    },
+    {
+      "id": "p11",
+      "title": "Menu design",
+      "description": "Sample project: Menu design. Replace this with a short description of the brief, your role and the result.",
+      "images": [
+        "uploads/p11-a.svg"
+      ],
+      "files": []
+    },
+    {
+      "id": "p12",
+      "title": "Event flyer",
+      "description": "Sample project: Event flyer. Replace this with a short description of the brief, your role and the result.",
+      "images": [
+        "uploads/p12-a.svg"
+      ],
+      "files": []
     }
   ]
 }

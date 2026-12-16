@@ -2,7 +2,7 @@ const PER = 10, G = 12;
 const SHAPES = [[1,1],[2,1],[1,2],[3,2],[2,3],[3,1]]; // [cols, rows] a tile can take
 const $ = s => document.querySelector(s), grid = $('#grid');
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let items = [], page = 0, openId = null, cols = 4, cell = 200, adm = false, editing = null, site = {};
+let items = [], page = 0, openId = null, cols = 4, cell = 200, adm = false, editing = null, site = {}, about = {};
 const pend = {}; // images saved this session but not yet live on Pages
 const src = s => pend[s] || s;
 
@@ -91,8 +91,7 @@ $('#next').onclick = () => turn(1);
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 120); });
 
 function drawSite() {
-  $('#name').textContent = site.name || '';
-  $('#tagline').textContent = site.tagline || '';
+  drawAbout();
   document.title = `${site.name} | Creative Portfolio`;
   const L = [['Email', site.email && 'mailto:' + site.email, site.email], ['Phone', site.phone && 'tel:' + site.phone.replace(/\s/g, ''), site.phone],
     ['Upwork', site.upwork], ['Facebook', site.facebook], ['Instagram', site.instagram], ['LinkedIn', site.linkedin]].filter(l => l[1]);
@@ -109,7 +108,9 @@ async function prepare(list) {
 
 (async () => {
   try {
-    const [s0, data] = await Promise.all(['data/site.json', 'data/projects.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.json())));
+    const get = u => fetch(u, { cache: 'no-cache' }).then(r => r.json());
+    const [s0, data, a0] = await Promise.all([get('data/site.json'), get('data/projects.json'), get('data/about.json').catch(() => ({}))]);
+    about = a0 || {};
     site = s0;
     drawSite();
     await prepare(data.projects || []);
