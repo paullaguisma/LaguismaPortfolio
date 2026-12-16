@@ -1,17 +1,6 @@
 {
   "projects": [
     {
-      "id": "p7",
-      "title": "Social media kit",
-      "description": "Sample project: Social media kit. Replace this with a short description of the brief, your role and the result.",
-      "images": [
-        "uploads/p7-a.svg"
-      ],
-      "files": [],
-      "w": 1400,
-      "h": 900
-    },
-    {
       "id": "p9",
       "title": "Illustration",
       "description": "Sample project: Illustration. Replace this with a short description of the brief, your role and the result.",
