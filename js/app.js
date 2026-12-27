@@ -36,13 +36,9 @@ const freeCells = () => { const used = taken(page), o = []; for (let r = 0; r < 
 
 const tile = p => {
   const [w, h] = dims(p), pos = flow() ? `grid-column:span ${w};grid-row:span ${h}` : `grid-column:${p.col + 1}/span ${w};grid-row:${p.row + 1}/span ${h}`;
-  return `<article class="tile" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="Open ${esc(p.title)}" style="${pos};view-transition-name:t${p.k}"><img src="${esc(src(p.images[0]))}" alt="${esc(p.title)}" loading="lazy"><div class="cap">${esc(p.title)}</div>${adm ? acts(p) : ''}</article>`;
-};
-
-const openTile = p => {
-  const thumbs = p.images.length > 1 ? `<div class="thumbs">${p.images.map((s, i) => `<img src="${esc(src(s))}" alt="" data-src="${esc(src(s))}" class="${i ? '' : 'on'}">`).join('')}</div>` : '';
   const files = (p.files || []).length ? `<ul class="files">${p.files.map(f => `<li><a href="${esc(f.path)}" download>${esc(f.name)}</a></li>`).join('')}</ul>` : '';
-  return `<article class="tile open" data-id="${esc(p.id)}" style="view-transition-name:t${p.k}"><button class="close" aria-label="Close project">×</button>${adm ? acts(p) : ''}<div class="detail"><div class="media"><img id="main" src="${esc(src(p.images[0]))}" alt="${esc(p.title)}">${thumbs}</div><div class="info"><h2>${esc(p.title)}</h2><p>${esc(p.description)}</p>${files}</div></div></article>`;
+  const nav = p.images.length > 1 ? '<button class="nav l" data-d="-1" aria-label="Previous image">‹</button><button class="nav r" data-d="1" aria-label="Next image">›</button>' : '';
+  return `<article class="tile card" data-id="${esc(p.id)}" data-i="0" tabindex="0" aria-label="${esc(p.title)}" style="${pos};view-transition-name:t${p.k}"><img class="pic" src="${esc(src(p.images[0]))}" alt="${esc(p.title)}" loading="lazy">${nav}<div class="panel"><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>${files}</div>${adm ? acts(p) : ''}</article>`;
 };
 
 // Expanded tile grows to fit its content
@@ -61,7 +57,8 @@ function render() {
   page = Math.min(page, pages - 1);
   const fl = flow(), list = items.filter(p => p.page === page);
   grid.classList.toggle('flow', fl);
-  const html = (editing === 'new' ? editor() : '') + list.map(p => p.id === editing ? editor(p) : p.id === openId ? openTile(p) : tile(p)).join('') + (adm && !fl ? freeCells().map(([c, r]) => plusAt(c, r)).join('') : '');
+  grid.classList.toggle('adm', adm);
+  const html = (editing === 'new' ? editor() : '') + list.map(p => p.id === editing ? editor(p) : tile(p)).join('') + (adm && !fl ? freeCells().map(([c, r]) => plusAt(c, r)).join('') : '');
   grid.innerHTML = html || '<p class="empty">Still working on some stuff</p>';
   fit();
   $('#pager').hidden = pages <= 1;
@@ -70,35 +67,39 @@ function render() {
   $('#next').disabled = page >= pages - 1;
 }
 
-const setOpen = id => {
-  const prev = openId;
-  go(() => {
-    openId = id;
-    render();
-    history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); // shareable link to one project
-    const o = grid.querySelector('.open');
-    o?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
-    (o ? o.querySelector('.close') : grid.querySelector(`[data-id="${prev}"]`))?.focus({ preventScroll: true });
-  });
-};
-const turn = d => { openId = null; history.replaceState(null, '', location.pathname + location.search); page += d; go(render); grid.scrollIntoView(); };
+const turn = d => { page += d; go(render); grid.scrollIntoView(); };
 
+// Project cards: carousel buttons, tap to show the panel on touch screens, and a trading-card tilt toward the mouse
 grid.addEventListener('click', e => {
-  const t = e.target.closest('.tile');
-  if (!t || e.target.closest('[data-act],.editor')) return;
-  if (e.target.closest('.close')) return setOpen(null);
-  const th = e.target.closest('.thumbs img');
-  if (th) {
-    const m = $('#main');
-    m.src = th.dataset.src;
-    m.onload = fit;
-    t.querySelectorAll('.thumbs img').forEach(i => i.classList.toggle('on', i === th));
+  const t = e.target.closest('.card');
+  if (!t || e.target.closest('[data-act],a')) return;
+  const nav = e.target.closest('.nav');
+  if (nav) {
+    const p = items.find(x => x.id === t.dataset.id), n = p.images.length;
+    t.dataset.i = (+t.dataset.i + +nav.dataset.d + n) % n;
+    t.querySelector('.pic').src = src(p.images[t.dataset.i]);
     return;
   }
-  if (!t.classList.contains('open')) setOpen(t.dataset.id);
+  if (matchMedia('(hover:none)').matches) {
+    const on = t.classList.contains('on');
+    grid.querySelectorAll('.card.on').forEach(c => c.classList.remove('on'));
+    t.classList.toggle('on', !on);
+  }
 });
-grid.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.tile:not(.open)')) e.target.click(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && openId) setOpen(null); });
+const MAX = 9; // max tilt in degrees
+grid.addEventListener('pointermove', e => {
+  const t = e.target.closest('.card');
+  if (!t || reduce || e.pointerType !== 'mouse') return;
+  const g = grid.getBoundingClientRect(), x = (e.clientX - g.left - t.offsetLeft) / t.offsetWidth, y = (e.clientY - g.top - t.offsetTop) / t.offsetHeight;
+  t.style.setProperty('--ry', (x - .5) * 2 * MAX + 'deg');
+  t.style.setProperty('--rx', (.5 - y) * 2 * MAX + 'deg');
+  t.style.setProperty('--mx', x * 100 + '%');
+  t.style.setProperty('--my', y * 100 + '%');
+});
+grid.addEventListener('pointerout', e => {
+  const t = e.target.closest('.card');
+  if (t && !t.contains(e.relatedTarget)) { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); }
+});
 $('#prev').onclick = () => turn(-1);
 $('#next').onclick = () => turn(1);
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 120); });
@@ -129,8 +130,6 @@ async function prepare(list) {
     site = s0;
     drawSite();
     await prepare(data.projects || []);
-    const di = items.findIndex(p => p.id === location.hash.slice(1));
-    if (di >= 0) { openId = items[di].id; page = items[di].page; }
     render();
   } catch {
     grid.innerHTML = '<p class="empty">Could not load projects. Open the site from GitHub Pages or a local server, not by double-clicking index.html.</p>';

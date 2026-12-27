@@ -1,20 +1,6 @@
 {
   "projects": [
     {
-      "id": "p1797432426946",
-      "title": "the bento box is 4 tiles width x 5 tiles height (note that tiles are not units, just a representation of the sections)",
-      "description": "the bento box is 4 tiles width x 5 tiles height (note that tiles are not units, just a representation of the sections)",
-      "images": [
-        "uploads/1797432426946-1.webp"
-      ],
-      "files": [],
-      "w": 970,
-      "h": 600,
-      "page": 0,
-      "col": 0,
-      "row": 2
-    },
-    {
       "id": "p1",
       "title": "Brand identity",
       "description": "Sample project: Brand identity. Replace this with a short description of the brief, your role and the result.",
@@ -22,12 +8,16 @@
         "uploads/p1-a.svg",
         "uploads/p1-b.svg"
       ],
-      "files": [],
-      "w": 1200,
-      "h": 800,
-      "page": 0,
-      "col": 0,
-      "row": 0
+      "files": []
+    },
+    {
+      "id": "p2",
+      "title": "Poster series",
+      "description": "Sample project: Poster series. Replace this with a short description of the brief, your role and the result.",
+      "images": [
+        "uploads/p2-a.svg"
+      ],
+      "files": []
     },
     {
       "id": "p3",
@@ -36,12 +26,7 @@
       "images": [
         "uploads/p3-a.svg"
       ],
-      "files": [],
-      "w": 1000,
-      "h": 1000,
-      "page": 0,
-      "col": 3,
-      "row": 1
+      "files": []
     },
     {
       "id": "p4",
@@ -50,12 +35,7 @@
       "images": [
         "uploads/p4-a.svg"
       ],
-      "files": [],
-      "w": 1600,
-      "h": 700,
-      "page": 1,
-      "col": 0,
-      "row": 0
+      "files": []
     },
     {
       "id": "p5",
@@ -64,12 +44,16 @@
       "images": [
         "uploads/p5-a.svg"
       ],
-      "files": [],
-      "w": 1200,
-      "h": 1200,
-      "page": 0,
-      "col": 3,
-      "row": 0
+      "files": []
+    },
+    {
+      "id": "p6",
+      "title": "Editorial layout",
+      "description": "Sample project: Editorial layout. Replace this with a short description of the brief, your role and the result.",
+      "images": [
+        "uploads/p6-a.svg"
+      ],
+      "files": []
     },
     {
       "id": "p7",
@@ -78,12 +62,7 @@
       "images": [
         "uploads/p7-a.svg"
       ],
-      "files": [],
-      "w": 1400,
-      "h": 900,
-      "page": 1,
-      "col": 0,
-      "row": 2
+      "files": []
     },
     {
       "id": "p8",
@@ -92,12 +71,7 @@
       "images": [
         "uploads/p8-a.svg"
       ],
-      "files": [],
-      "w": 800,
-      "h": 1400,
-      "page": 2,
-      "col": 0,
-      "row": 0
+      "files": []
     },
     {
       "id": "p9",
@@ -106,12 +80,7 @@
       "images": [
         "uploads/p9-a.svg"
       ],
-      "files": [],
-      "w": 1000,
-      "h": 1000,
-      "page": 1,
-      "col": 3,
-      "row": 0
+      "files": []
     },
     {
       "id": "p10",
@@ -120,12 +89,7 @@
       "images": [
         "uploads/p10-a.svg"
       ],
-      "files": [],
-      "w": 800,
-      "h": 1200,
-      "page": 2,
-      "col": 2,
-      "row": 0
+      "files": []
     },
     {
       "id": "p11",
@@ -134,12 +98,7 @@
       "images": [
         "uploads/p11-a.svg"
       ],
-      "files": [],
-      "w": 1200,
-      "h": 800,
-      "page": 2,
-      "col": 0,
-      "row": 3
+      "files": []
     },
     {
       "id": "p12",
@@ -148,12 +107,7 @@
       "images": [
         "uploads/p12-a.svg"
       ],
-      "files": [],
-      "w": 900,
-      "h": 1200,
-      "page": 3,
-      "col": 0,
-      "row": 0
+      "files": []
     }
   ]
 }

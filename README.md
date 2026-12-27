@@ -1,6 +1,6 @@
 # Paul Laguisma | Creative Portfolio
 
-A minimalist one-page portfolio hosted entirely on GitHub Pages. A bento grid sizes every tile to its image's aspect ratio. Clicking a project expands it in place. Your contact links live in the footer, and a built-in admin mode saves changes straight to this repo. Plain HTML, CSS and JS, no build step, no server.
+A minimalist one-page portfolio hosted entirely on GitHub Pages. A bento grid sizes every tile to its image's aspect ratio. Hovering a project tilts the card toward your mouse and slides up its title and description. Your contact links live in the footer, and a built-in admin mode saves changes straight to this repo. Plain HTML, CSS and JS, no build step, no server.
 
 ## What's in the box
 
@@ -54,8 +54,11 @@ uploads/            project images and files
 - **Exit admin** leaves admin mode and offers to forget the token on this device.
 - Every save is a commit. The public site updates about a minute later.
 - Later logins ask for the password only. On a new device you also paste the token once.
-- Clients can open a project directly with a link such as `https://.../#p1`. Opening a project updates the address so you can copy it.
 - Made a mistake? Open the repo's commit history on GitHub and revert the commit.
+
+## Project cards
+
+Visitors don't open projects. They hover over them: the card tilts toward the mouse like a trading card, and a dark translucent panel slides up showing the title (green) and description (white), plus download links for any attached files. If a project has more than one image, ‹ › buttons appear to flip through them. Tile shape always follows the first image. On touch screens, tap a card to show or hide its panel.
 
 ## The 4 x 5 board and moving projects
 
@@ -66,7 +69,7 @@ In admin mode every project has **▲ ▼ ◀ ▶** buttons on its sides. One cl
 - Moving onto another project swaps their places, but only if both fit in each other's spots. Otherwise you see "Not enough room there". Move the neighbor out of the way first.
 - Arrows stop at the edge of the board and never cross to another page.
 - Moves show instantly and are saved to GitHub about 1.5 seconds after your last click, as one commit. Don't close the tab while it says "saving".
-- While a project is open or being edited, the board temporarily reflows so it can take the full width. Closing it restores your layout.
+- While you edit a project, the board temporarily reflows so the editor can take the full width.
 - Projects added before this update are placed automatically in their old order the first time. Positions are saved after your first move or edit.
 
 ## About me section
@@ -84,7 +87,7 @@ Public site
 - [ ] Page loads with your name, the bento grid and the footer contacts.
 - [ ] The site opens on the green About me section. Moving the mouse over it shows the glow and warping grid. Scrolling down reaches the projects.
 - [ ] Tiles take three shapes on a 4 x 5 board: square 1x1, vertical 2x3, horizontal 3x2.
-- [ ] Clicking a tile expands it in place with image(s) and description. The green × or Esc closes it.
+- [ ] Hovering a project tilts the card toward the mouse and slides up its title and description. A project with more than one image shows ‹ › buttons that switch images. On a phone, tap a project to show or hide its panel.
 - [ ] When a page fills up, a new page is created and Previous/Next appear. Clicking repeatedly stops at the first and last page.
 - [ ] Zero projects: shows "Still working on some stuff".
 - [ ] Resize or open on a phone: the grid drops to 2 columns and stays readable.
