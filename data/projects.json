@@ -1,3 +1,18 @@
 {
-  "projects": []
+  "projects": [
+    {
+      "id": "p1798555625451",
+      "title": "Overated Thrift Logo Design",
+      "description": "Lorem ipsum [Highlight start] dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua [Highlight end] . Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat",
+      "images": [
+        "uploads/1798555625451-1.webp"
+      ],
+      "files": [],
+      "w": 1800,
+      "h": 1800,
+      "page": 0,
+      "col": 0,
+      "row": 0
+    }
+  ]
 }
