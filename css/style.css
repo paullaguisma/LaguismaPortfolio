@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--bg:#242827;--tile:#2f3533;--ink:#e9efea;--mute:#98a39b;--green:#43b36f;--green-hi:#7be0a1;--gap:12px;--pad:clamp(20px,4vw,48px);--r:20px}
+:root{color-scheme:dark;--bg:#242827;--tile:#2f3533;--ink:#e9efea;--mute:#98a39b;--green:#61ff7d;--green-hi:#61ff7d;--gap:12px;--pad:clamp(20px,4vw,48px);--r:20px}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg);color:var(--ink);font:400 16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
 body{padding-bottom:var(--pad)}
@@ -27,7 +27,7 @@ h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.1;margin-bottom:12px}
 .empty{grid-column:1/-1;grid-row:1/-1;display:grid;place-items:center;color:var(--mute);font-size:1.2rem}
 .pager{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:28px;color:var(--mute)}
 .pill{font:inherit;font-weight:600;padding:8px 20px;border-radius:999px;border:0;background:var(--green);color:#102016;cursor:pointer}
-.pill:hover:not(:disabled){background:var(--green-hi)}
+.pill:hover:not(:disabled){filter:brightness(.9)}
 .pill:disabled{opacity:.35;cursor:default}
 .pill.ghost{background:none;border:1px solid #4a534f;color:var(--mute)}
 button:focus-visible{outline:2px solid var(--green-hi);outline-offset:3px}
@@ -105,3 +105,9 @@ footer .pill{margin-right:8px}
 .card:hover .nav,.card:focus-visible .nav,.card:has(:focus-visible) .nav,.card.on .nav{opacity:1}
 .grid.adm .nav{top:30%}
 @media(max-width:640px){.panel{padding:10px 10px 12px}.panel h3{font-size:.95rem}.panel p{font-size:.78rem}.nav{width:28px;height:28px;margin-top:-14px;font-size:18px}}
+
+/* Logo */
+.logo-btn{display:inline-flex;align-items:center;gap:10px;padding:4px;background:none;border:0;border-radius:8px;color:var(--mute);font:inherit;font-size:.85rem;cursor:pointer}
+.logo-btn img{display:block;height:40px;width:auto;opacity:.85;transition:opacity .2s}
+.logo-btn:hover img,.logo-btn:focus-visible img{opacity:1}
+.hero-logo{display:block;height:clamp(40px,5vw,60px);width:auto;margin:0 auto 22px}

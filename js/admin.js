@@ -92,7 +92,7 @@ async function enter() {
     const ab = await gh('GET', 'data/about.json'); if (ab) about = JSON.parse(unb64(ab.content));
   } catch {}
   adm = true; editing = null; openId = null;
-  $('#edit-btn').textContent = 'Exit admin';
+  editBtn(true);
   const b = Object.assign(document.createElement('button'), { id: 'contacts-btn', className: 'pill', textContent: 'Edit contacts', onclick: contacts });
   $('#edit-btn').before(b);
   drawAbout();
@@ -100,7 +100,7 @@ async function enter() {
 }
 function exit() {
   if (confirm('Also forget the saved GitHub token on this device?\nOK = forget it, Cancel = keep it for next time.')) { localStorage.removeItem('pf_token'); token = null; }
-  adm = false; editing = null; draft = null; $('#edit-btn').textContent = 'Edit'; $('#contacts-btn')?.remove(); drawAbout(); render();
+  adm = false; editing = null; draft = null; editBtn(false); $('#contacts-btn')?.remove(); drawAbout(); render();
 }
 
 // --- Admin UI pieces used by app.js ---
@@ -214,3 +214,5 @@ function move(p, d) {
   toast('Not enough room there');
 }
 addEventListener('beforeunload', e => { if (dirty || saving) e.preventDefault(); });
+
+function editBtn(on) { const b = $('#edit-btn'); b.querySelector('.lbl').hidden = !on; b.setAttribute('aria-label', on ? 'Exit admin mode' : 'Admin login'); }

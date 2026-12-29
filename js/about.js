@@ -44,7 +44,7 @@ $('#cue').onclick = () => $('main').scrollIntoView({ behavior: reduce ? 'auto' :
     ctx.lineWidth = 1; ctx.beginPath();
     for (let x = ox; x <= W + S; x += S) for (let y = 0; y <= H; y += STEP) { const [px, py] = warp(x, y); y ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
     for (let y = oy; y <= H + S; y += S) for (let x = 0; x <= W; x += STEP) { const [px, py] = warp(x, y); x ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
-    ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.stroke(); // faint white grid
+    ctx.strokeStyle = 'rgba(255,255,255,.26)'; ctx.stroke(); // faint white grid
     if (m.a > .01) { // lines become more visible around the cursor
       const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, R * 1.5);
       g.addColorStop(0, `rgba(255,255,255,${.75 * m.a})`);

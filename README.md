@@ -15,6 +15,7 @@ data/site.json      name, tagline, contact links (written by admin mode)
 data/about.json     About me header, subheader, body (written by admin mode)
 data/admin.json     created on first setup: password hash + repo name (never the token)
 uploads/            project images and files
+assets/             logo-white.png (footer, opens admin) and logo-dark.png (hero)
 ```
 
 ## Setup guide (about 10 minutes)
