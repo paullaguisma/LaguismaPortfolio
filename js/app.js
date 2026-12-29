@@ -91,6 +91,7 @@ grid.addEventListener('pointermove', e => {
   const t = e.target.closest('.card');
   if (!t || reduce || e.pointerType !== 'mouse') return;
   const g = grid.getBoundingClientRect(), x = (e.clientX - g.left - t.offsetLeft) / t.offsetWidth, y = (e.clientY - g.top - t.offsetTop) / t.offsetHeight;
+  t.style.setProperty('--p', Math.max(t.offsetWidth, t.offsetHeight) * 2.8 + 'px'); // perspective grows with the card, so every size tilts the same
   t.style.setProperty('--ry', (x - .5) * 2 * MAX + 'deg');
   t.style.setProperty('--rx', (.5 - y) * 2 * MAX + 'deg');
   t.style.setProperty('--mx', x * 100 + '%');

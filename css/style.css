@@ -67,7 +67,7 @@ footer .pill{margin-right:8px}
 #fx{position:absolute;inset:0;width:100%;height:100%}
 .hero-in{position:relative;width:min(768px,100%)}
 .hero.adm .hero-in{padding-inline:40px}
-.hero h1{color: #61ff7d}
+.hero h1{color:var(--bg)}
 .sub{font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:600;margin-top:18px}
 .body{margin:24px auto 0;max-width:60ch;font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.7;white-space:pre-line}
 .ghost{opacity:.55;font-style:italic}
@@ -91,7 +91,7 @@ footer .pill{margin-right:8px}
 
 /* Project cards: tilt, hover panel, carousel */
 .grid{position:relative}
-.card{cursor:default;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .2s ease-out;will-change:transform}
+.card{cursor:default;transform:perspective(var(--p,800px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .2s ease-out;will-change:transform}
 .card:hover,.card:focus-visible,.card:has(:focus-visible){--s:1.03;z-index:5}
 .card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),transparent 55%);transition:opacity .3s}
 .card:hover::after{opacity:1}
