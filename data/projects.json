@@ -72,20 +72,6 @@
       "row": 2
     },
     {
-      "id": "p8",
-      "title": "Mobile UI",
-      "description": "Sample project: Mobile UI. Replace this with a short description of the brief, your role and the result.",
-      "images": [
-        "uploads/p8-a.svg"
-      ],
-      "files": [],
-      "w": 800,
-      "h": 1400,
-      "page": 1,
-      "col": 0,
-      "row": 0
-    },
-    {
       "id": "p10",
       "title": "Book cover",
       "description": "Sample project: Book cover. Replace this with a short description of the brief, your role and the result.",
