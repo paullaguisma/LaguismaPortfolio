@@ -111,3 +111,6 @@ footer .pill{margin-right:8px}
 .logo-btn img{display:block;height:40px;width:auto;opacity:.85;transition:opacity .2s}
 .logo-btn:hover img,.logo-btn:focus-visible img{opacity:1}
 .hero-logo{display:block;height:clamp(40px,5vw,60px);width:auto;margin:0 auto 22px}
+
+/* Hero headline font */
+.hero h1{font-family:"League Spartan","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}
