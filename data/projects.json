@@ -81,22 +81,8 @@
       "files": [],
       "w": 800,
       "h": 1400,
-      "page": 2,
-      "col": 0,
-      "row": 0
-    },
-    {
-      "id": "p9",
-      "title": "Illustration",
-      "description": "Sample project: Illustration. Replace this with a short description of the brief, your role and the result.",
-      "images": [
-        "uploads/p9-a.svg"
-      ],
-      "files": [],
-      "w": 1000,
-      "h": 1000,
       "page": 1,
-      "col": 3,
+      "col": 0,
       "row": 0
     },
     {
@@ -109,7 +95,7 @@
       "files": [],
       "w": 800,
       "h": 1200,
-      "page": 2,
+      "page": 1,
       "col": 2,
       "row": 0
     },
@@ -123,7 +109,7 @@
       "files": [],
       "w": 1200,
       "h": 800,
-      "page": 2,
+      "page": 1,
       "col": 0,
       "row": 3
     },
@@ -137,7 +123,7 @@
       "files": [],
       "w": 900,
       "h": 1200,
-      "page": 3,
+      "page": 2,
       "col": 0,
       "row": 0
     }
