@@ -1,18 +1,3 @@
 {
-  "projects": [
-    {
-      "id": "p6",
-      "title": "Editorial layout",
-      "description": "Sample project: Editorial layout. Replace this with a short description of the brief, your role and the result.",
-      "images": [
-        "uploads/p6-a.svg"
-      ],
-      "files": [],
-      "w": 900,
-      "h": 1200,
-      "page": 0,
-      "col": 2,
-      "row": 2
-    }
-  ]
+  "projects": []
 }
