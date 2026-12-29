@@ -102,6 +102,7 @@ function exit() {
   if (confirm('Also forget the saved GitHub token on this device?\nOK = forget it, Cancel = keep it for next time.')) { localStorage.removeItem('pf_token'); token = null; }
   adm = false; editing = null; draft = null; editBtn(false); $('#contacts-btn')?.remove(); drawAbout(); render();
 }
+function editBtn(on) { const b = $('#edit-btn'); b.querySelector('.lbl').hidden = !on; b.setAttribute('aria-label', on ? 'Exit admin mode' : 'Admin login'); }
 
 // --- Admin UI pieces used by app.js ---
 const arrow = (p, d, ch) => `<button class="mini arr ${d}" data-act="mv" data-d="${d}" data-id="${esc(p.id)}" aria-label="Move ${d}">${ch}</button>`;
@@ -214,5 +215,3 @@ function move(p, d) {
   toast('Not enough room there');
 }
 addEventListener('beforeunload', e => { if (dirty || saving) e.preventDefault(); });
-
-function editBtn(on) { const b = $('#edit-btn'); b.querySelector('.lbl').hidden = !on; b.setAttribute('aria-label', on ? 'Exit admin mode' : 'Admin login'); }

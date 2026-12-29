@@ -1,4 +1,4 @@
-// About me hero: text, hover effect (gravity glow + warping grid), and admin editing
+// About me hero: text, hover effect (gravity-warped grid), and admin editing
 const LBL = { header: 'Header', subheader: 'Subheader', body: 'Body' };
 
 function drawAbout() {
@@ -40,7 +40,7 @@ $('#cue').onclick = () => $('main').scrollIntoView({ behavior: reduce ? 'auto' :
   };
   function draw() {
     ctx.clearRect(0, 0, W, H);
-    const ox = (W / 2) % S, oy = (H / 2) % S; // grid is anchored to the center, where the text sits
+    const ox = (W / 2) % S, oy = (H / 2) % S; // grid is anchored to the center
     ctx.lineWidth = 1; ctx.beginPath();
     for (let x = ox; x <= W + S; x += S) for (let y = 0; y <= H; y += STEP) { const [px, py] = warp(x, y); y ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
     for (let y = oy; y <= H + S; y += S) for (let x = 0; x <= W; x += STEP) { const [px, py] = warp(x, y); x ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }

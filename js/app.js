@@ -1,23 +1,23 @@
 const G = 12, COLS = 4, ROWS = 5; // each page is a 4 x 5 board
 const $ = s => document.querySelector(s), grid = $('#grid');
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let items = [], page = 0, openId = null, cols = 4, cell = 200, adm = false, editing = null, site = {}, about = {};
+let items = [], page = 0, openId = null, cell = 200, adm = false, editing = null, site = {}, about = {};
 const pend = {}; // images saved this session but not yet live on Pages
 const src = s => pend[s] || s;
 
 const go = fn => document.startViewTransition && !reduce ? document.startViewTransition(fn) : fn();
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const measure = src => new Promise(r => {
+const measure = u => new Promise(r => {
   const i = new Image();
   i.onload = () => r([i.naturalWidth || 1, i.naturalHeight || 1]);
   i.onerror = () => r([1, 1]);
-  i.src = src;
+  i.src = u;
 });
 
 // Board layout: shape comes from the image's aspect ratio (square 1x1, vertical 2 wide x 3 tall, horizontal 3 wide x 2 tall)
 const dims = p => { const r = p.w / p.h; return r < .9 ? [2, 3] : r > 1.1 ? [3, 2] : [1, 1]; };
 const placed = p => p.col != null && p.row != null && p.page != null;
-const flow = () => !!(openId || editing); // while a project is open or being edited, the board reflows
+const flow = () => !!(openId || editing); // while a project is being edited, the board reflows
 const cellsOf = (p, c, r) => { const [w, h] = dims(p), o = []; for (let y = r; y < r + h; y++) for (let x = c; x < c + w; x++) o.push(x + ',' + y); return o; };
 const taken = (pg, skip = []) => { const s = new Set(); items.forEach(q => { if (placed(q) && q.page === pg && !skip.includes(q)) cellsOf(q, q.col, q.row).forEach(k => s.add(k)); }); return s; };
 const fits = (p, pg, c, r, skip = [p], used = taken(pg, skip)) => { const [w, h] = dims(p); return c >= 0 && r >= 0 && c + w <= COLS && r + h <= ROWS && cellsOf(p, c, r).every(k => !used.has(k)); };
@@ -41,7 +41,7 @@ const tile = p => {
   return `<article class="tile card" data-id="${esc(p.id)}" data-i="0" tabindex="0" aria-label="${esc(p.title)}" style="${pos};view-transition-name:t${p.k}"><img class="pic" src="${esc(src(p.images[0]))}" alt="${esc(p.title)}" loading="lazy">${nav}<div class="panel"><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>${files}</div>${adm ? acts(p) : ''}</article>`;
 };
 
-// Expanded tile grows to fit its content
+// The editor tile grows to fit its content
 function fit() {
   const o = grid.querySelector('.open');
   if (!o) return;
