@@ -72,20 +72,6 @@
       "row": 2
     },
     {
-      "id": "p10",
-      "title": "Book cover",
-      "description": "Sample project: Book cover. Replace this with a short description of the brief, your role and the result.",
-      "images": [
-        "uploads/p10-a.svg"
-      ],
-      "files": [],
-      "w": 800,
-      "h": 1200,
-      "page": 1,
-      "col": 2,
-      "row": 0
-    },
-    {
       "id": "p11",
       "title": "Menu design",
       "description": "Sample project: Menu design. Replace this with a short description of the brief, your role and the result.",
