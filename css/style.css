@@ -114,3 +114,6 @@ footer .pill{margin-right:8px}
 
 /* Hero headline font */
 .hero h1{font-family:"League Spartan","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}
+
+/* White hero headline */
+.hero h1{color:#fff}
