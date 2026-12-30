@@ -1,6 +1,22 @@
 {
   "projects": [
     {
+      "id": "p1798610826762",
+      "title": "Pahuway Cookies Custom Logo",
+      "description": "Pahuway Cookies Custom Logo",
+      "images": [
+        "uploads/1798610826762-1.webp",
+        "uploads/1798610826762-2.webp",
+        "uploads/1798610826762-3.webp"
+      ],
+      "files": [],
+      "w": 1800,
+      "h": 1800,
+      "page": 1,
+      "col": 3,
+      "row": 1
+    },
+    {
       "id": "p1798610698177",
       "title": "Li's Thrifty Custom Logo",
       "description": "Li's Thrifty Custom Logo",
