@@ -1,6 +1,22 @@
 {
   "projects": [
     {
+      "id": "p1798607812288",
+      "title": "Pahuway Cookies Custom Logo",
+      "description": "Pahuway Cookies Custom Logo",
+      "images": [
+        "uploads/1798607812288-1.webp",
+        "uploads/1798607812288-2.webp",
+        "uploads/1798607812288-3.webp"
+      ],
+      "files": [],
+      "w": 1800,
+      "h": 1800,
+      "page": 0,
+      "col": 0,
+      "row": 3
+    },
+    {
       "id": "p1798607614545",
       "title": "Payantog Social Media Cover Design",
       "description": "Payantog Social Media Cover Design",
