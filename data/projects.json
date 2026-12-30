@@ -1,6 +1,26 @@
 {
   "projects": [
     {
+      "id": "p1798611181274",
+      "title": "Poedagar watch EBC template",
+      "description": "Poedagar watch EBC template",
+      "images": [
+        "uploads/1798611181274-1.webp",
+        "uploads/1798611181274-2.webp",
+        "uploads/1798611181274-3.webp",
+        "uploads/1798611181274-4.webp",
+        "uploads/1798611181274-5.webp",
+        "uploads/1798611181274-6.webp",
+        "uploads/1798611181274-7.webp"
+      ],
+      "files": [],
+      "w": 970,
+      "h": 600,
+      "page": 1,
+      "col": 0,
+      "row": 3
+    },
+    {
       "id": "p1798611154657",
       "title": "Charles Bukowski Inspired Poster",
       "description": "Charles Bukowski Inspired Poster",
