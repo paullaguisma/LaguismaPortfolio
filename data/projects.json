@@ -1,6 +1,22 @@
 {
   "projects": [
     {
+      "id": "p1798609976346",
+      "title": "Li's Thrifty Custom Logo",
+      "description": "Li's Thrifty Custom Logo",
+      "images": [
+        "uploads/1798609976346-1.webp",
+        "uploads/1798609976346-2.webp",
+        "uploads/1798609976346-3.webp"
+      ],
+      "files": [],
+      "w": 1080,
+      "h": 1080,
+      "page": 0,
+      "col": 0,
+      "row": 4
+    },
+    {
       "id": "p1798608048833",
       "title": "Bente Uno Mil cover photo",
       "description": "Bente Uno Mil cover photo",
