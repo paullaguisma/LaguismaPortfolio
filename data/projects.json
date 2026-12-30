@@ -1,20 +1,6 @@
 {
   "projects": [
     {
-      "id": "p1798610230386",
-      "title": "Charles Bukowski Inspired Poster",
-      "description": "Charles Bukowski Inspired Poster",
-      "images": [
-        "uploads/1798610230386-1.webp"
-      ],
-      "files": [],
-      "w": 1080,
-      "h": 1630,
-      "page": 0,
-      "col": 0,
-      "row": 2
-    },
-    {
       "id": "p1798608048833",
       "title": "Bente Uno Mil cover photo",
       "description": "Bente Uno Mil cover photo",
